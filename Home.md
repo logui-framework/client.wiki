@@ -1,1 +1,1 @@
-Welcome to the client wiki!
+## Welcome to the LogUI Client Documentation! <a href="https://www.tudelft.nl"><img align="right" width="100" src="./.img/tudelft.svg" /></a>
