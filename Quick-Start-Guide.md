@@ -1,24 +1,38 @@
 ## The Basics <a href="https://www.tudelft.nl"><img align="right" width="100" src="./.img/logui.svg" /></a>
 
-What do you need to know?
+Welcome to the LogUI client quick start guide! This page should provide you with all of the basic information that you need to get a bare-bones version of LogUI client up and running with one of your applications.
 
-1. First item
-2. Second item
-3. Third item
-4. Drive the Client
+> **Bear in mind that at the moment, LogUI is specifically suited to a single page. You can of course expand on telling what LogUI to log (via the configuration object) to cover multiple pages, but support for this is still somewhat limited and will be improved upon over time.** *By a single page, we mean something like a results page from a search engine, where we wish to track interactions in a fine-grained manner.*
 
-## 1. Download the Compiled Library
+Setting everything up depends heavily on your application, and how you have implemented. Since we cannot possibly provide detailed instructions for every application, we are going to a simple, example webpage as the basis for our application to show you what you need to do to integrate the LogUI client into it. The page is called *Sample Search*, and mimics a simple *Search Engine Results Page (SERP)*, like what you would see after typing a query into *Google*, for example.
+
+We'll walk you through all of the necessary steps to get *Simple Search* up and running with LogUI. Once you have an idea of what you can do (and how), you can then take more time reading the more in-depth documentation on how to configure the LogUI client.
+
+For now though, this quick start guide is split up into six main steps.
+
+1. The first involves downloading the compiled library.
+2. We then include the library in your application's static files and template(s).
+3. Next, we configure the basic *configuration object* that tells LogUI what to log.
+4. We then setup the LogUI server for your application.
+5. We obtain the authentication token and include it in the configuration object.
+6. We then write a small amount of JavaScript to start the LogUI client on a page load.
+
+### **1. Download the Compiled Library**
 
 Download the latest release, or one that is compatible with your LogUI server.
 
-## 2. Include it in your Application's Template
+### **2. Include it in your Application's Static Files and Template**
 
 Template
 
-## 3. Create the Configuration Object
+### **3. Create the Configuration Object**
 
 Create the configuration object
 
-## 4. Drive the Client
+### **4. Setup your LogUI Server Instance**
+
+### **5. Include the Authentication Token**
+
+### **6. Drive the LogUI Client**
 
 Add code telling LogUI client to start
