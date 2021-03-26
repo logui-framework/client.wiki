@@ -19,7 +19,7 @@ For now though, this quick start guide is split up into six main steps.
 
 ### **1. Download the Compiled Library**
 
-Download the latest release, or one that is compatible with your LogUI server.
+First, you need to acquire a copy of the LogUI client. You can do find out how to do this by reading the *[[Acquiring the LogUI client|Acquiring]]* Wiki page.
 
 ### **2. Include it in your Application's Static Files and Template**
 
