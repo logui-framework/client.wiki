@@ -131,7 +131,7 @@ The third **`name`** setting is optional, **but highly recommended.** By enterin
 
 > *There's more to it, but these are the absolute basics.* Have a look at the [[Configuration Object Wiki page|Configuration-Object]] for more detailed information on what you can provide for configuration groupings, such as the inclusion of *metadata*.
 
-> CSS selectors are an incredibly powerful tool; they are by far the most straightforward way to identify what elements you want to track! Have a look at the MDN documentation on CSS selectors for more information.
+> CSS selectors are an incredibly powerful tool; they are by far the most straightforward way to identify what elements you want to track! Have a look at the [MDN documentation on CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) for more information.
 
 
 ### **4. Setup your LogUI Server Instance**
