@@ -1,1 +1,1 @@
-**Note that LogUI is a *prototype*. New features are to be added and features tweaked over time. Documentation at this Wiki will be updated to reflect the latest iteration of LogUI server.**
+**Note that LogUI is a *prototype*. New features are to be added and features tweaked over time. Documentation at this Wiki will be updated to reflect the latest iteration of the LogUI client.**
