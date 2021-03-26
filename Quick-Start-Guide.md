@@ -45,10 +45,74 @@ In the screenshot below, you can see the inclusion of the preceding markup snipp
 
 ![Adding the necessary `<script>` tag to the application's template.](./.img/quickstart-template.png)
 
-
 ### **3. Create the Configuration Object**
 
-Create the configuration object
+Next, you need to create what we call the *configuration object.* This is a JavaScript object `{}` that provides all of the necessary details for the LogUI client to start tracking information on your application. You can read the *[[Configuration Object|Configuration-Object]]** Wiki page for detailed information on what you need to supply.
+
+For now, we're going to include the following simple configuration object in our template.
+
+```javascript
+let configurationObject = {
+    logUIConfiguration: {
+        endpoint: 'ws://path-to-server:8000/ws/endpoint',
+        authenticationToken: 'TO-BE-FILLED-LATER',
+        verbose: true,
+    },
+    applicationSpecificData: {
+        userID: 123,
+    },
+    trackingConfiguration: {
+        'querybox-focus': {
+            selector: '#input-box',
+            event: 'focus',
+            name: 'QUERYBOX_FOCUS',
+        },
+        'querybox-losefocus': {
+            selector: '#input-box',
+            event: 'blur',
+            name: 'QUERYBOX_BLUR',
+        },
+        'querybox-change': {
+            selector: '#input-box',
+            event: 'keyup',
+            name: 'QUERYBOX_CHANGE',
+            metadata: [
+                {
+                    nameForLog: 'value',
+                    sourcer: 'elementProperty',
+                    lookFor: 'value',
+                }
+            ],
+        },
+        'left-rail-item-mousemovements': {
+            selector: '#left-rail-results li',
+            event: 'mouseHover',
+            properties: {
+                mouseenter: {
+                    name: 'LEFT_RAIL_RESULT_HOVER_IN',
+                },
+                mouseleave: {
+                    name: 'LEFT_RAIL_RESULT_HOVER_OUT',
+                }
+            },
+        },
+    },
+}
+```
+
+Let's digest what is being done here. We'll split the explanation up into three main sections: one one `logUIConfiguration`; one on `applicationSpecificData`, and one on the `trackingConfiguration`.
+
+#### The `logUIConfiguration` Component
+
+
+
+#### The `applicationSpecificData` Component
+
+#### The `trackingConfiguration` Component
+
+
+
+
 
 ### **4. Setup your LogUI Server Instance**
 
