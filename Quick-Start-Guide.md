@@ -25,8 +25,13 @@ First, you need to acquire a copy of the LogUI client. You can do find out how t
 
 You then need to take the `logui.bundle.js` module you have downloaded/compliled, and place it in the `static` directory for your application.
 
+> The `static` directory is the location from which your application's server serves static files (such as CSS, JavaScript, and images). It may not be a simple directory; you may need to place it on some kind of [CDN](https://en.wikipedia.org/wiki/Content_delivery_network), if you have a complex setup!
 
 ![Placing the `logui.bundle.js` file in the correct location.](./.img/quickstart-js.png)
+
+From the screenshot above, we can see that the `logui.bundle.js` file has been placed into the `js` directory of our `static` directory for the `sample-search` app. While this 'application' is a simple webpage to demonstrate how the LogUI client works, the message is still served: *place this file in a location that your web server will be able to host to any clients that request it.*
+
+You then need to open the basic *HTML template* for your application, and append a `<script>` tag to the bottom of the markup. Again, this will vary wildly depending on your environment, setup, and application &mdash; for a [*Django*](https://www.djangoproject.com/) or other server-side implementation, for example, place this in the template(s) that will hold content you wish to track user interactions on.
 
 ![Adding the necessary `<script>` tag to the application's template.](./.img/quickstart-template.png)
 
