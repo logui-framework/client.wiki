@@ -47,7 +47,7 @@ In the screenshot below, you can see the inclusion of the preceding markup snipp
 
 ### **3. Create the Configuration Object**
 
-Next, you need to create what we call the *configuration object.* This is a JavaScript object `{}` that provides all of the necessary details for the LogUI client to start tracking information on your application. You can read the *[[Configuration Object|Configuration-Object]]** Wiki page for detailed information on what you need to supply.
+Next, you need to create what we call the *configuration object.* This is a JavaScript object `{}` that provides all of the necessary details for the LogUI client to start tracking information on your application. You can read the *[[Configuration Object|Configuration-Object]]* Wiki page for detailed information on what you need to supply.
 
 For now, we're going to include the following simple configuration object in our template.
 
@@ -55,7 +55,7 @@ For now, we're going to include the following simple configuration object in our
 let configurationObject = {
     logUIConfiguration: {
         endpoint: 'ws://path-to-server:8000/ws/endpoint',
-        authenticationToken: 'TO-BE-FILLED-LATER',
+        authorisationToken: 'TO-BE-FILLED-LATER',
         verbose: true,
     },
     applicationSpecificData: {
@@ -102,13 +102,26 @@ let configurationObject = {
 
 Let's digest what is being done here. We'll split the explanation up into three main sections: one one `logUIConfiguration`; one on `applicationSpecificData`, and one on the `trackingConfiguration`.
 
+> Again, refer to the [[*Configuration Object* Wiki page|Configuration-Object]] for more detailed information.
+
 #### The `logUIConfiguration` Component
 
+This component of the configuration object requires three settings.
+
+
+
+        endpoint: 'ws://path-to-server:8000/ws/endpoint',
+        authorisationToken: 'TO-BE-FILLED-LATER',
+        verbose: true,
 
 
 #### The `applicationSpecificData` Component
 
+Blah
+
 #### The `trackingConfiguration` Component
+
+Blah
 
 
 
