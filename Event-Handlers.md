@@ -1,8 +1,7 @@
-## About Event Handlers <a href="https://www.tudelft.nl"><img align="right" width="100" src="./.img/logui.svg" /></a>
+## Capturing Events <a href="https://www.tudelft.nl"><img align="right" width="100" src="./.img/logui.svg" /></a>
 
-What are event handlers?
+what events are there?
 
-- base fallback
+- global events
 
-- custom event handlers
-
+- then specific ones
