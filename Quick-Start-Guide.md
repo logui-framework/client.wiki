@@ -183,3 +183,7 @@ LogUI can also be started and stopped at different points throughout the lifecyc
 The final step is to try it out! It is imperative that you test things carefully to ensure that all the events you wish to capture are being logged. While we will be providing infrastructure to assist you with that in the future, one idea would be to enable verbose logging in the browser (with `verbose: true`), and use an experimental flight for testing.
 
 This way, you'll be able to witness the events being logged in the console of the browser as they happen, and the interaction logs stored on the server will not be interfering with the flight dedicated to your experiment proper.
+
+In the example screenshot below, note the Google Chrome developer tools showing the console. The events that are captured are output to the console. These can be expanded to show you the details being sent to the LogUI server.
+
+![Simple output from the LogUI client.](./.img/quickstart-debug.png)
