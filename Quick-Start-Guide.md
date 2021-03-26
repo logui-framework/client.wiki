@@ -23,7 +23,13 @@ First, you need to acquire a copy of the LogUI client. You can do find out how t
 
 ### **2. Include it in your Application's Static Files and Template**
 
-Template
+You then need to take the `logui.bundle.js` module you have downloaded/compliled, and place it in the `static` directory for your application.
+
+
+![Placing the `logui.bundle.js` file in the correct location.](./.img/quickstart-js.png)
+
+![Adding the necessary `<script>` tag to the application's template.](./.img/quickstart-template.png)
+
 
 ### **3. Create the Configuration Object**
 
