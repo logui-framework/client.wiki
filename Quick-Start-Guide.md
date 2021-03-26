@@ -8,7 +8,7 @@ Setting everything up depends heavily on your application, and how you have impl
 
 We'll walk you through all of the necessary steps to get *Simple Search* up and running with LogUI. Once you have an idea of what you can do (and how), you can then take more time reading the more in-depth documentation on how to configure the LogUI client.
 
-For now though, this quick start guide is split up into six main steps.
+For now though, this quick start guide is split up into seven main steps.
 
 1. The first involves downloading the compiled library.
 2. We then include the library in your application's static files and template(s).
@@ -16,6 +16,7 @@ For now though, this quick start guide is split up into six main steps.
 4. We then setup the LogUI server for your application.
 5. We obtain the authentication token and include it in the configuration object.
 6. We then write a small amount of JavaScript to start the LogUI client on a page load.
+7. Try it out!
 
 ### **1. Download the Compiled Library**
 
@@ -176,3 +177,9 @@ This script appends an event listener to your page when the `DOMContentLoaded` e
 This script can be expanded to consider other aspects of your page; you can even programmatically generate your configuration object if you so desire. Of course, this script can also be farmed out to a separate JavaScript file, which would reduce your *separation of concerns.*
 
 LogUI can also be started and stopped at different points throughout the lifecycle of a page. In this simple example, we start LogUI when the page loads, but there is nothing to stop you from starting LogUI at different points in the page's life. We also provide a `stop()` call on the `LogUI` object, which stops all interaction logging. For more information on how to integrate the LogUI client with your application, refer to our shorthand guide on the *[[API|API]]* that is provided.
+
+### **7. Try it out!**
+
+The final step is to try it out! It is imperative that you test things carefully to ensure that all the events you wish to capture are being logged. While we will be providing infrastructure to assist you with that in the future, one idea would be to enable verbose logging in the browser (with `verbose: true`), and use an experimental flight for testing.
+
+This way, you'll be able to witness the events being logged in the console of the browser as they happen, and the interaction logs stored on the server will not be interfering with the flight dedicated to your experiment proper.
