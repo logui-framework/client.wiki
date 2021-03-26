@@ -54,7 +54,7 @@ For now, we're going to include the following simple configuration object in our
 ```javascript
 let configurationObject = {
     logUIConfiguration: {
-        endpoint: 'ws://path-to-server:8000/ws/endpoint',
+        endpoint: 'ws://path-to-server:8000/ws/endpoint/',
         authorisationToken: 'TO-BE-FILLED-LATER',
         verbose: true,
     },
@@ -72,30 +72,6 @@ let configurationObject = {
             event: 'blur',
             name: 'QUERYBOX_BLUR',
         },
-        'querybox-change': {
-            selector: '#input-box',
-            event: 'keyup',
-            name: 'QUERYBOX_CHANGE',
-            metadata: [
-                {
-                    nameForLog: 'value',
-                    sourcer: 'elementProperty',
-                    lookFor: 'value',
-                }
-            ],
-        },
-        'left-rail-item-mousemovements': {
-            selector: '#left-rail-results li',
-            event: 'mouseHover',
-            properties: {
-                mouseenter: {
-                    name: 'LEFT_RAIL_RESULT_HOVER_IN',
-                },
-                mouseleave: {
-                    name: 'LEFT_RAIL_RESULT_HOVER_OUT',
-                }
-            },
-        },
     },
 }
 ```
@@ -106,25 +82,56 @@ Let's digest what is being done here. We'll split the explanation up into three 
 
 #### The `logUIConfiguration` Component
 
-This component of the configuration object requires three settings.
+This component of the configuration object *requires* two settings.
 
+* **`endpoint`** This setting expects a string, which is the complete URL to access the LogUI server WebSocket. The path is always set to `/ws/endpoint/`. Join the full hostname (and port, if not running on port 80) to the path. If you are running LogUI server at `someserver.tudelft.nl` on port 80, you would enter `ws://someserver.tudelft.nl/ws/endpoint/` for the `endpoint` setting. **If an incorrect value is supplied, nothing will be logged!**
+* **`authorisationToken`** This setting expects a string; it is the authorisation token that you can obtain from the LogUI server control application for the flight you want to track interactions for. [Refer to the LogUI server documentation](https://github.com/logui-framework/server/wiki/Control-Application-(Managing-Applications)#the-authorisation-token) for more information on how to obtain this token.
 
+The property **`verbose`** is optional; this requires a boolean value, the default of which is `false`. In the example above, we switch it to `true`. Why? Turning on `verbose` permits the LogUI client to use the console to print information about what it is doing at any given time; use your browser's development tools to see the browser's console, and see the output. This is useful when checking to see if events are being logged correctly.
 
-        endpoint: 'ws://path-to-server:8000/ws/endpoint',
-        authorisationToken: 'TO-BE-FILLED-LATER',
-        verbose: true,
-
+There is a fourth optional setting, **`browserEvents`**. Refer to the [[Configuration Object Wiki page|Configuration-Object]] for more information on this setting.
 
 #### The `applicationSpecificData` Component
 
-Blah
+**`applicationSpecificData`** is a setting that allows you to provide additional information pertaining to your application. Whatever you provide here is sent with each interaction event captured by LogUI, and stored in the database on the LogUI server.
+
+Examples of application specific data could be, for example, the `userID` for a given participant, or a value for the experimental `condition` or `rotation` that the participant is being subjected to. In the example above, we have provided `userID` with a value of `123` for the application specific data.
+
+You can provide zero or more items, and even nest objects if required. You can specify strings, booleans, floats, or, as stated, other objects.
+
+If you do not wish to provide application specific data, simply specify an empty object, like so:
+
+```javascript
+applicationSpecificData: {}
+```
 
 #### The `trackingConfiguration` Component
 
-Blah
+The **`trackingConfiguration`** component is hugely important &mdash; this is *where you tell LogUI what interactions track on your application's webpage(s)*. It is comprised of an array of so-called *configuration groupings*, where you link together one or more elements on your webpage(s) with an *event*, and provide additional information to be bundled with the event, when captured by LogUI.
 
+Let's take a simple example from the example above.
 
+```javascript
+'querybox-focus': {
+    selector: '#input-box',
+    event: 'focus',
+    name: 'QUERYBOX_FOCUS',
+}
+```
 
+First, let us examine the key of the key/value pairing, `querybox-focus`. This is a **unique** name that you provide to give yourself some understanding of what this configuration grouping representings. For example, `querybox-focus` denotes it considers the query box, and when the user activates &mdash; or *focuses on* &mdash; the query box. If you duplicate names in your configuration object, the LogUI client will take the last occurring grouping by that name and use it. You will also receive a warning in your browser's console if there is a naming conflict.
+
+The value of the mapping is a further JavaScript object. You must provide the following two settings.
+
+* **`selector`** The *selector* identifies what *elements* on the webpage being tracked by LogUI should be captured by this grouping. This selector is defined using *CSS selectors*. For example, `#input-box` will select the element on the page with the `id` of `input-box` &mdash; a further example `.results li` would select all list items (`li`) within all parents with the class `results` on your page.
+
+* **`event`** What *event* do you want to track on the given element(s) selected above? This is where you specify the event. This can be any one of the [standard DOM events](https://developer.mozilla.org/en-US/docs/Web/Events), or a specific LogUI event that provides additional functionality. Refer to the *[[Event Handlers Wiki|Event-Handlers]]* for more information. In the example above, we use the standard `focus` event on an `input` element.
+
+The third **`name`** setting is optional, **but highly recommended.** By entering a name to this grouping, you tell the LogUI client to bundle this name up when the event is captured. This allows you to then discern between events in your post-hoc analysis. For example, we'll be able to parse for `QUERYBOX_FOCUS` named events when we want to know when the user interacted with the query box.
+
+> *There's more to it, but these are the absolute basics.* Have a look at the [[Configuration Object Wiki page|Configuration-Object]] for more detailed information on what you can provide for configuration groupings, such as the inclusion of *metadata*.
+
+> CSS selectors are an incredibly powerful tool; they are by far the most straightforward way to identify what elements you want to track! Have a look at the MDN documentation on CSS selectors for more information.
 
 
 ### **4. Setup your LogUI Server Instance**
