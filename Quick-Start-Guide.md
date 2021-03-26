@@ -102,7 +102,7 @@ let configurationObject = {
 
 Let's digest what is being done here. We'll split the explanation up into three main sections: one one `logUIConfiguration`; one on `applicationSpecificData`, and one on the `trackingConfiguration`.
 
-> Again, refer to the [[*Configuration Object* Wiki page|Configuration-Object]] for more detailed information.
+> Again, refer to the [[Configuration Object Wiki page|Configuration-Object]] for more detailed information.
 
 #### The `logUIConfiguration` Component
 
