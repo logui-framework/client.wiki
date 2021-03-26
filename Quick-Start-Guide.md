@@ -41,7 +41,7 @@ Include the following snippet just after the `</body>` has been closed.
 
 Replace `<PATH-TO-STATIC>` with the necessary path to your static directory when it is being hosted by your webserver. This could be as simple as `/static/`, or may require something more extravagant, like a Django template tag &mdash; `{% static 'logui.bundle.js' %}`.
 
-In the screenshot below, you can see the inclusion of the preceding markup snippet in the Sample Search template.
+In the screenshot below, you can see the inclusion of the preceding markup snippet in the Sample Search template on line 73 of the presented file.
 
 ![Adding the necessary `<script>` tag to the application's template.](./.img/quickstart-template.png)
 
