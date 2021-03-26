@@ -33,6 +33,16 @@ From the screenshot above, we can see that the `logui.bundle.js` file has been p
 
 You then need to open the basic *HTML template* for your application, and append a `<script>` tag to the bottom of the markup. Again, this will vary wildly depending on your environment, setup, and application &mdash; for a [*Django*](https://www.djangoproject.com/) or other server-side implementation, for example, place this in the template(s) that will hold content you wish to track user interactions on.
 
+Include the following snippet just after the `</body>` has been closed.
+
+```javascript
+<script src="<PATH-TO-STATIC>/logui.bundle.js">
+```
+
+Replace `<PATH-TO-STATIC>` with the necessary path to your static directory when it is being hosted by your webserver. This could be as simple as `/static/`, or may require something more extravagant, like a Django template tag &mdash; `{% static 'logui.bundle.js' %}`.
+
+In the screenshot below, you can see the inclusion of the preceding markup snippet in the Sample Search template.
+
 ![Adding the necessary `<script>` tag to the application's template.](./.img/quickstart-template.png)
 
 
