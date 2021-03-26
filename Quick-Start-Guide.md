@@ -36,7 +36,7 @@ You then need to open the basic *HTML template* for your application, and append
 Include the following snippet just after the `</body>` has been closed.
 
 ```javascript
-<script src="<PATH-TO-STATIC>/logui.bundle.js">
+<script src="<PATH-TO-STATIC>/logui.bundle.js"></script>
 ```
 
 Replace `<PATH-TO-STATIC>` with the necessary path to your static directory when it is being hosted by your webserver. This could be as simple as `/static/`, or may require something more extravagant, like a Django template tag &mdash; `{% static 'logui.bundle.js' %}`.
@@ -141,14 +141,38 @@ You'll need to get a copy of the authorisation token you create for the applicat
 
 ![Acquiring the authorisation token.](./.img/quickstart-token.png)
 
+### **5. Include the Authentication Token**
+
 Copy this token to your clipboard using the `Copy Authorisation Token to Clipboard` button. You should then paste this into your configuration object, as the value to the `authorisationToken` setting. Don't forget the two quote marks around the token to denote that it is a string! An example is shown below.
 
 ```javascript
 authorisationToken: 'eyJ0eXBlIjoibG9nVUktYXV0aG9yaXNhdGlvbi1vYmplY3QiLCJhcHBsaWNhdGlvbklEIjoiMmFkZmQ4YTItZGU5ZS00NGI1LTllODYtMDM1Mjg4ZjZlNzFmIiwiZmxpZ2h0SUQiOiJlZmYxZDA0MS02ZTNlLTQ2YWYtOTUxMC05ZGU1ZTA1NzgwYTEifQ:1lPtjD:ANoj9RYddsiIEH6Qa5iJa_uwZR84wiPW6ITUYndjs2I',
 ```
 
-### **5. Include the Authentication Token**
-
 ### **6. Drive the LogUI Client**
 
-Add code telling LogUI client to start
+Finally, you'll need tell LogUI when to start. The most basic code to do this is when the page you are tracking interactions on has loaded. You can include the following JavaScript code in your template to instruct LogUI to start when the page loads.
+
+```html
+<!-- This <script> tag comes from step 2. -->
+<script src="<PATH-TO-STATIC>/logui.bundle.js"></script>
+
+<!-- Place this short script *after* including the LogUI client bundle. -->
+<script>
+    let configurationObject = {
+        // ...
+        // Configuration object contents placed here.
+        // ...
+    };
+
+    document.addEventListener('DOMContentLoaded', function() {
+        LogUI.init(configurationObject);
+    });
+</script>
+```
+
+This script appends an event listener to your page when the `DOMContentLoaded` event is fired. This denotes when the DOM (the elements on the initial page render) have been loaded. When this happens, we tell the LogUI client (at object `LogUI`) to `init()`. The `init()` call takes a single parameter &mdash; your configuration object.
+
+This script can be expanded to consider other aspects of your page; you can even programmatically generate your configuration object if you so desire. Of course, this script can also be farmed out to a separate JavaScript file, which would reduce your *separation of concerns.*
+
+LogUI can also be started and stopped at different points throughout the lifecycle of a page. In this simple example, we start LogUI when the page loads, but there is nothing to stop you from starting LogUI at different points in the page's life. We also provide a `stop()` call on the `LogUI` object, which stops all interaction logging. For more information on how to integrate the LogUI client with your application, refer to our shorthand guide on the *[[API|API]] that is provided.
