@@ -133,8 +133,19 @@ The third **`name`** setting is optional, **but highly recommended.** By enterin
 
 > CSS selectors are an incredibly powerful tool; they are by far the most straightforward way to identify what elements you want to track! Have a look at the [MDN documentation on CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) for more information.
 
-
 ### **4. Setup your LogUI Server Instance**
+
+Next, you'll need to tell the LogUI server that you'll want to track interactions for your application. Follow the information provided on the [LogUI server Wiki](https://github.com/logui-framework/server/wiki/Control-Application-(Managing-Applications)) for information on how to do this.
+
+You'll need to get a copy of the authorisation token you create for the application flight you are using. Following the documentation above, you'll be able to acquire this token from the LogUI server control application. A sample screenshot is shown below demonstrating the interface.
+
+![Acquiring the authorisation token.](./.img/quickstart-token.png)
+
+Copy this token to your clipboard using the `Copy Authorisation Token to Clipboard` button. You should then paste this into your configuration object, as the value to the `authorisationToken` setting. Don't forget the two quote marks around the token to denote that it is a string! An example is shown below.
+
+```javascript
+authorisationToken: 'eyJ0eXBlIjoibG9nVUktYXV0aG9yaXNhdGlvbi1vYmplY3QiLCJhcHBsaWNhdGlvbklEIjoiMmFkZmQ4YTItZGU5ZS00NGI1LTllODYtMDM1Mjg4ZjZlNzFmIiwiZmxpZ2h0SUQiOiJlZmYxZDA0MS02ZTNlLTQ2YWYtOTUxMC05ZGU1ZTA1NzgwYTEifQ:1lPtjD:ANoj9RYddsiIEH6Qa5iJa_uwZR84wiPW6ITUYndjs2I',
+```
 
 ### **5. Include the Authentication Token**
 
