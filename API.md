@@ -6,7 +6,7 @@ When loaded correctly, the LogUI client will always be available at the `LogUI` 
 
 ![LogUI API functions displayed in the console.](./.img/api-console.png)
 
-> **Note that the `config` object**
+> **Note that the `config` object is included for debugging purposes. It will be removed in a later release. Do not assume that this object will be available to you in the future!**
 
 ## Exposed Properties and Functions
 
