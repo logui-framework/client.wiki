@@ -1,6 +1,6 @@
 # LogUI Client
 
-**[[✨Quick-Start-Guide✨|Quick-Start-Guide]]**
+**[[✨Quick Start Guide✨|Quick-Start-Guide]]**
 
 [[Acquiring the Client|Acquiring]]  
 [[Configuration Object|Configuration-Object]]  
