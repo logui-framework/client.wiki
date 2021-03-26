@@ -2,3 +2,18 @@
 
 what are metadata sourcers?
 
+### Example Usage
+
+### Available Metadata Sourcers
+
+#### Property
+
+#### Attribute
+
+#### SessionStorage
+
+#### LocalStorage
+
+#### ReactProp
+
+#### ReactState
