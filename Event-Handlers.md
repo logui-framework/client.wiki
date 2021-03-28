@@ -32,7 +32,7 @@ Aside from the default event handler, we have implemented several LogUI event ha
 
 * **`[[MouseHover|Event-Handlers-(Hovering)]]`**, dealing with hovering in and out over an element.
 
-* **`[[FormSubmission|Event-Handlers-(Form-Submission)]]`**, dealing with the submission of a HTML `form`.
+* [[FormSubmission|Event-Handlers-(Form-Submission)]], dealing with the submission of a HTML `form`.
 
 > **Adding more LogUI event handlers will be a priority in the near future.**
 
