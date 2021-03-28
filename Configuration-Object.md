@@ -125,7 +125,7 @@ The *trackingConfiguration* is an array of JavaScript objects; each object repre
 'left-rail-item-mousemovements': {  // Mapping name (between element(s) and event)
     selector: '#left-rail-results li',  // Selector
     event: 'mouseover',  // Event
-    name: 'LEFT_RAIN_ITEM_MOUSEOVER',  // Log event name
+    name: 'LEFT_RAIL_ITEM_MOUSEOVER',  // Log event name
     metadata: [  // Metadata (optional)
         {
             nameForLog: 'resultRank',
@@ -136,21 +136,26 @@ The *trackingConfiguration* is an array of JavaScript objects; each object repre
 },
 ```
 
-* **Mapping Name**
+* **Mapping Name** The mapping name is a unique string identifier that you can use to identify what this mapping corresponds to. As an example, you may wish to identify the element(s) and event that you are mapping together, as shown in the example above. The naming convention is however left entirely up to you.
 
-name
+> **Mapping names must be unique** &mdash; two or more identical names will result in the last mapping occurrence with that name being used, with the other(s) discarded. In this scenario, the LogUI client will also output a warning to the browser's console.**
 
-selector
+* **`selector` (Required)** The selector is a string that tells the LogUI client what element(s) should be *selected* for this mapping. In other words, what element(s) on the page should have the following *event listener* (specified by `event`) applied to them? To specify this, you must use a [CSS selector](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors). Any standard CSS selector will work &mdash; for example:
 
-event 
+    * `#elementID` will select an element on the page with the `id` attribute `elementID`;
+    * `.className` will select element(s) on the page that have the `class` `className` assigned to them; or something more complex
+    * `ol.resultsList li` will find the ordered list (`ol`) element(s) with the class `resultsList`, and select all of their children of the `li` tag (list item).
 
-name
+    You can refer to the MDN documentation on [CSS selectors](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_Selectors) for more information on how to use them. We will be developing this further over time to make things easier; for now, this is the most straightforward and universally accepted way to identify element(s) to manipulate on a webpage.
 
-properties -- refer to [[event handlers|Event-Handlers]] -- this one only works when you specify an event covered by LogUI, not a generic one.
+* **`event` (Required)** The `event` setting requires a string which specifies what [DOM event](https://developer.mozilla.org/en-US/docs/Web/Events) you want to bind to the element(s) (defined above by `selector`) selected.
 
-metadata -- refer to [[metadata sourcers|Metadata-Sourcers]]
+  * As an example, you may use the event `mouseover` event to identify when the user's mouse cursor hovers over the element(s) in question. Similarly, `click` would identify when the user clicks on an item.
+  * We also provide *LogUI event handlers* which can map together multiple DOM events into a single *LogUI event handler*. They also provide functionality for additional checks, if required. As an example, the `mouseHover` LogUI event handler combines both `mouseentry` and `mouseout` events into a single event that you can specify in a configuration object.
+  * As such, the logic behind parsing the `event` is straightforward: if a LogUI event handler is present with the name specified, that is used. Otherwise, this falls back to the standard DOM event listener, which is attached to the element(s) in question. For more information on how this works, and what LogUI event handlers are available, refer to the [[Event Handlers|Event-Handlers]] Wiki page.
 
+  Refer to the [MDN documentation on DOM events](https://developer.mozilla.org/en-US/docs/Web/Events) for more information on what events you can use. This approach will be developed further over time to make things simpler for users of LogUI. We will be developing more LogUI event handlers to make the process of identifying elements and events to be a more streamlined and simple process.
 
-### Example Configuration Object
+* **`name` (Optional, but *highly recommended*)** The `name` setting is optional, but highly recommended. This setting attaches a `name` to the captured event in question, allowing you to then identify in your post-hoc log parsing what the captured event belongs to. In the example above, `LEFT_RAIL_ITEM_MOUSEOVER` is applied to the mapping example provided. This name would show in the log, so filtering or looking for `LEFT_RAIL_ITEM_MOUSEOVER` named events in the corresponding log will provide you wil all of the entries tied to this mapping.
 
-Provide an example configuration object.
+* **`metadata` (Optional)** Finally, the optional setting `metadata` allows you to obtain and attach additional data to the log entry for the event mapping in question. Data can be attached from a variety of sources; refer to the [[Metadata Sourcers Wiki page|Metadata-Sourcers]] for further information.
