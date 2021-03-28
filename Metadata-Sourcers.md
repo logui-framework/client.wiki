@@ -129,6 +129,14 @@ the resulting output appended to the logged interaction would be:
 
 #### **`sessionStorage`**
 
+With the `sessionStorage` metadata sourcer, the same occurs as the `localStorage` metadata sourcer, only this time extracting data from the `SessionStorage` browser object.
+
 #### **`reactComponentProp`**
 
+The LogUI client also provides the ability to extract data from [React components](https://reactjs.org/docs/react-component.html), the building blocks of any React application. As each component has `props` and a `state`, we can, given an HTML element, determine if it belongs to a React component, and extract data from it.
+
+The `reactComponentProp` therefore examins the `props` of a given HTML element's React component, and draws out a value from it, appending it to the captured event.
+
 #### **`reactComponentState`**
+
+The same is true for the `reactComponentState` metadata sourcer. However, this time, this metadata sourcer examines the `state` object of a component, rather than the `props`.
