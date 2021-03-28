@@ -86,6 +86,7 @@ Let's digest what is being done here. We'll split the explanation up into three 
 This component of the configuration object *requires* two settings.
 
 * **`endpoint`** This setting expects a string, which is the complete URL to access the LogUI server WebSocket. The path is always set to `/ws/endpoint/`. Join the full hostname (and port, if not running on port 80) to the path. If you are running LogUI server at `someserver.tudelft.nl` on port 80, you would enter `ws://someserver.tudelft.nl/ws/endpoint/` for the `endpoint` setting. **If an incorrect value is supplied, nothing will be logged!**
+
 * **`authorisationToken`** This setting expects a string; it is the authorisation token that you can obtain from the LogUI server control application for the flight you want to track interactions for. [Refer to the LogUI server documentation](https://github.com/logui-framework/server/wiki/Control-Application-(Managing-Applications)#the-authorisation-token) for more information on how to obtain this token.
 
 The property **`verbose`** is optional; this requires a boolean value, the default of which is `false`. In the example above, we switch it to `true`. Why? Turning on `verbose` permits the LogUI client to use the console to print information about what it is doing at any given time; use your browser's development tools to see the browser's console, and see the output. This is useful when checking to see if events are being logged correctly.
