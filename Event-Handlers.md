@@ -30,7 +30,7 @@ The advantage of using a LogUI event handler is that you can not only group toge
 
 Aside from the default event handler, we have implemented several LogUI event handlers to make handling events easier and more customisable. These are listed below.
 
-* **`[[MouseHover|Event-Handlers-(Hovering)]]`**, dealing with hovering in and out over an element.
+* [[MouseHover|Event-Handlers-(Hovering)]], dealing with hovering in and out over an element.
 
 * [[FormSubmission|Event-Handlers-(Form-Submission)]], dealing with the submission of a HTML `form`.
 
