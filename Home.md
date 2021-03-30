@@ -11,5 +11,13 @@ If you're looking for getting started quickly with the LogUI client, and want to
 
 * **[[The Configuration Object|Configuration-Object]]** Explains in detail what the *configuration object* is, and details what settings you can provide.
 
+* **[[The LogUI Client API|API]]** Outlines all of the exposed functions within the LogUI client JavaScript object, and what you can do with them. For example, we provide an `init()` and `stop()` function to start and stop the client, respectively.
 
+* **[[Event Handlers|Event-Handlers]]** Provides detail on how the LogUI client does event handling, and also outlines the different *LogUI event handlers* that are currently available, which provide additional functionality over traditional DOM event handlers. These are listed below.
 
+  * `[[mouseHover|Event-Handlers-(Hovering)]]`
+  * `[[formSubmission|Event-Handlers-(Form-Submission)]]`
+
+* **[[Metadata Sourcers|Metadata-Sourcers]]** Provides information on so-called *metadata sourcers*, components of the LogUI client that allow you to extract information from a variety of different sources around a webpage, and embed that information within events that are logged.
+
+* **[[Browser Events|Browser-Events]]** Outlines all of the different *browser events* that can be captured by the LogUI client, and how you can customise what is captured. These are events that are *global* to a webpage (such as a browser resize).
