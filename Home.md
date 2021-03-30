@@ -15,7 +15,7 @@ If you're looking for getting started quickly with the LogUI client, and want to
 
 * **[[Event Handlers|Event-Handlers]]** Provides detail on how the LogUI client does event handling, and also outlines the different *LogUI event handlers* that are currently available, which provide additional functionality over traditional DOM event handlers. These are listed below.
 
-  * `[[mouseHover|Event-Handlers-(Hovering)]]`
+  * [[`mouseHover`|Event-Handlers-(Hovering)]]
   * `[[formSubmission|Event-Handlers-(Form-Submission)]]`
 
 * **[[Metadata Sourcers|Metadata-Sourcers]]** Provides information on so-called *metadata sourcers*, components of the LogUI client that allow you to extract information from a variety of different sources around a webpage, and embed that information within events that are logged.
