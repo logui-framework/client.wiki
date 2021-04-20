@@ -17,6 +17,7 @@ If you're looking for getting started quickly with the LogUI client, and want to
 
   * [[Mouse Hovering|Event-Handlers-(Hovering)]]
   * [[Submitting Forms|Event-Handlers-(Form-Submission)]]
+  * [[Scrollable Elements|Event-Handlers-(Scrollable)]]
 
 * **[[Metadata Sourcers|Metadata-Sourcers]]** Provides information on so-called *metadata sourcers*, components of the LogUI client that allow you to extract information from a variety of different sources around a webpage, and embed that information within events that are logged.
 
