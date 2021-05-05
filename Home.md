@@ -16,6 +16,7 @@ If you're looking for getting started quickly with the LogUI client, and want to
 * **[[Event Handlers|Event-Handlers]]** Provides detail on how the LogUI client does event handling, and also outlines the different *LogUI event handlers* that are currently available, which provide additional functionality over traditional DOM event handlers. These are listed below.
 
   * [[Mouse Hovering|Event-Handlers-(Hovering)]]
+  * [[Mouse Clicking|Event-Handlers-(Clicking)]]
   * [[Submitting Forms|Event-Handlers-(Form-Submission)]]
   * [[Scrollable Elements|Event-Handlers-(Scrollable)]]
 
