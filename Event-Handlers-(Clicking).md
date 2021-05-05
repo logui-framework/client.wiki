@@ -25,26 +25,51 @@ A click event constitutes two native events on an element: a `mousedown` event, 
 
 Specify the following configuration to use the `mouseClick` event. Note that `metadata` can be recorded for the element(s) in question in the [[normal way|Metadata-Sourcers]].
 
-                'clickBox-left': {
-                    selector: '#left-click-box',
-                    event: 'mouseClick',
-                    properties: {
-                        primary: {
-                            name: 'CLICK_LEFT',
-                        },
-                    },
-                    metadata: [
-                        {
-                            nameForLog: 'SAMPLE',
-                            sourcer: 'elementAttribute',
-                            lookFor: 'data-sample',
-                        },
-                    ]
-                },
+```javascript
+    '<GROUPING_NAME>': {
+        selector: <SELECTOR>,
+        event: 'mouseClick',
+        properties: {
+            <BUTTON>: {
+                name: '<NAME>',
+            },
+        },
+    },
+```
 
-## Returned Event Object
+See the following.
 
-The following JSON output provides an example event that is called using the `mouseClick` event handler. In the example below, the ???????? event is used.
+* Replace `<GROUPING_NAME>` with a unique, human-readable name for the grouping.
+* Replace `<SELECTOR>` with the selector to select the element(s) you wish to apply the `mouseClick` event to.
+* Replace `<BUTTON>` with the name of the button you wish to capture clicks with.
+* Replace `<NAME>` with an identifiable name for your logs for your event. This is optional; **but we highly recommend it.** It will make parsing your logs so much easier.
+
+For a complete example, have a look below. Note that you can specify multiple mouse buttons within a single grouping!
+
+```javascript
+    'element-click-primary-aux': {
+        selector: '#element-to-click',
+        event: 'mouseClick',
+        properties: {
+            primary: {
+                name: 'MOUSE_CLICK',
+            },
+            auxiliary: {
+                name: 'MOUSE_CLICK',
+            },
+        },
+    },
+```
+
+In this example, when a user clicks on the element selected by `#element-to-click` with either their `primary` or `auxiliary` mouse button, events will be fired with `MOUSE_CLICK` for the `name`. Note here that the name is the same for both `primary` and `auxiliary` to give the effect of the same event (for easier log parsing). You will still be able to discern what button was pushed (see the example output below).
+
+If we removes the `auxiliary` entry, no event would be fired when the user clicks on the element selected by `#element-to-click` when the auxiliary mouse button is pushed. As such, only clicks are logged when the relevant property is specified correctly.
+
+> **By default, applying `mouseClick` to an element *without* any `properties` will have no effect (i.e., no event will be logged). Be sure to specify at least button in your `properties` object!**
+
+## Logged Output
+
+The following JSON output provides an example event that is called using the `mouseClick` event handler. In the example below, the example event above is used (when the user clicked the primary mouse button).
 
 Pay particular attention to the `eventDetails` object.
 
@@ -69,7 +94,7 @@ Metadata and application specific data is reported in the usual way.
         "clickDuration": 115.9849999967264,
         "type": "mouseClick",
         "button": "primary",
-        "name": "CLICK_LEFT"
+        "name": "MOUSE_CLICK"
     },
     "eventType": "interactionEvent",
     "metadata": [
