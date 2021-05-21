@@ -81,6 +81,52 @@ The **`isActive()`** function returns a boolean value indicating whether the Log
 
 ### **`logCustomMessage(objectToLog)`**
 
+LogUI works primarily by intervening when a native brower `Event` is fired (on a specific element, or through a *browser event*, such as a browser viewport resize). What if you want to log an interaction that takes place when an event is *not fired?*
+
+You can use the `logCustomMessage()` function. Call this with a JavaScript object as the sole parameter to record a `customEvent`. For example, consider the following code.
+
+```javascript
+function openModalDialog() {
+    if (window.LogUI && window.LogUI.isActive()) {
+        window.LogUI.logCustomMessage({
+            name: 'MODAL_DIALOG_SHOW',
+        });
+    }
+
+    showDialog();
+}
+```
+
+In the example above, a custom LogUI event is saved when the `openModelDialog()` function is called by your application. The code above checks that LogUI is present and active, and then called the `logCustomMessage()` function.
+
+The parameter you pass to the `logCustomMessage()` function contains all of the information you wish to save with the event. The example above will produce a LogUI `customEvent`, as shown below.
+
+```json
+{
+    "eventType": "customEvent",
+    "eventDetails": {
+        "name": "MODAL_DIALOG_SHOW"
+    },
+    "sessionID": "e72deba6-bf54-4311-884a-305273c734d1",
+    "timestamps": {
+        "eventTimestamp": "2021-04-24T20:19:18.915Z",
+        "sinceSessionStartMillis": 3401,
+        "sinceLogUILoadMillis": 3401
+    },
+    "applicationSpecificData": {
+        "userId": "123"
+    },
+    "applicationID": "e386d221-1b45-481d-bd3a-ef9d2679e60b",
+    "flightID": "4246f547-e229-4f58-a5b1-d8ad7c3e0e42"
+}
+```
+
+Note that the contents of the parameter you pass to the `logCustomMessage()` event are saved to the resultant object's `eventDetails`. Note also that all other data, such as `applicationSpecificData`, are recorded as standard. **Beware that the `eventType` is of `customEvent`!**
+
+> **Calling `logCustomMessage()` when the LogUI client is not running will raise an `Error`. Check the status of `isActive()` before calling this function.**
+
+> **We highly recommend providing a `name` to events logged using this approach. Doing so will provide you with a means for post processing of the captured interaction logs.**
+
 ### **`stop()`**
 
 The `stop()` function stops the LogUI client library. This unbinds all listeners from elements that the LogUI client attached during its `init()` routine, and returns the DOM back to the state it was at when it found it. It closes the WebSocket connection to the server, if a connection is present. All logged interactions that were not sent to the server at the point of `stop()` being called will be flushed and sent down the WebSocket connection (if it is still available) before the `stop()` function completes.
