@@ -3,7 +3,7 @@
 The *configuration object* is a JavaScript object `{}` that is passed to the LogUI client when it is started/initialised. This object is hugely important. It tells the LogUI client some key information, including:
 
 * what the corresponding LogUI server endpoint URL is;
-* what the *authentication token* is to enable communication with the server;
+* what the *authorisation token* is to enable communication with the server;
 * details on what **[[browser wide|Browser-Events]]** events should be tracked; and
 * details on what *element level* events should be tracked.
 
@@ -17,7 +17,7 @@ We provide a complete example of a configuration object below for your reference
 let configurationObject = {
     logUIConfiguration: {
         endpoint: 'ws://path-to-server:8000/ws/endpoint/',
-        authorisationToken: 'AUTHTOKEN',  // The authentication token.
+        authorisationToken: 'AUTHTOKEN',  // The authorisation token.
         verbose: true,
         browserEvents: {
             // See the Browser Events Wiki page.
