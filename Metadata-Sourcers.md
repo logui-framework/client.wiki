@@ -73,7 +73,7 @@ will result in the following key and value being appended to the interaction on 
 
 If the requested attribute is not found on the element in question, no data is appended, nor do any `Error`s occur. This fails silently.
 
-#### **`elementProperty`**'
+#### **`elementProperty`**
 
 Like the `attributeProperty` metadata sourcer, the `elementProperty` sourcer obtains data from the element in question, but instead of looking for specific HTML attributes associated with it, it looks at *properties* associated with the element. For example, on an `input` field, the `value` property will yield a string that represents the contents of the field.
 
@@ -100,6 +100,27 @@ this will result in the following being appended to the event being logged.
     fieldValue: 'hello',
 }
 ```
+
+You can also instruct the `elementProperty` metadata sourcer to pull properties from a *different* element if required. An example where this may be useful is when a small form is being submitted &mdash; you could use this feature to pull the value of an `<input>` field when a button is clicked by the user, and log that. To use this functionality, use the additional `onElement` property.
+
+```javascript
+{
+    nameForLog: 'value_of_field',
+    sourcer: 'elementProperty',
+    lookFor: 'value',
+    onElement: '#inputField',
+},
+```
+
+This configuration dictates that when the corresponding event is triggered, metadata should be extracted (and logged under the name `value_of_field`) from the `value` property of the element returned from selector `#inputField`. In other words, the call `document.querySelector('#inputField').value` will return the same value as what LogUI will log in this instance.
+
+As can be seen from above, `onElement` should be passed a valid CSS selector string to identify the element you wish to extract a property's value from.
+
+> The CSS selector you use *should* return a single element. If you were to use a CSS selector that returns more than one element (i.e., a class selector), the element that is chosen to extract the desired property from is undefined. Use a selector that returns a single element to ensure reproducibile behaviour.
+
+> If the `onElement` property is not specified, LogUI will assume that the desired property to be stored exists within the element that the user has interacted with.
+
+> If `onElement` specifies an element that does not exist in the DOM, or the `lookFor` property does not exist as part of the element in question, the metadata sourcer will not record anything.
 
 #### **`localStorage`**
 
